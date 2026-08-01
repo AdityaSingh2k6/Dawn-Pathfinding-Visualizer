@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dawn Pathfinding Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>🌅 Dawn Pathfinding Visualizer</h1>
+        <p class="subtitle">A serene pathfinding simulator painted in dawn gradients.</p>
+    </header>
+
+    <main class="app-container">
+        <!-- Control Bar -->
+        <section class="control-panel" aria-label="Controls">
+            <div class="control-group">
+                <label for="algo-select">Algorithm</label>
+                <select id="algo-select">
+                    <option value="bfs">Breadth-First Search</option>
+                    <option value="dfs">Depth-First Search</option>
+                    <option value="dijkstra">Dijkstra's Algorithm</option>
+                    <option value="astar">A* Search</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="speed-select">Speed</label>
+                <select id="speed-select">
+                    <option value="fast">Fast</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="slow">Slow</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="maze-select">Maze</label>
+                <select id="maze-select">
+                    <option value="random">Random Maze</option>
+                    <option value="recursive">Recursive Division</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button id="btn-visualize" class="btn-primary">Visualize</button>
+                <button id="btn-maze" class="btn-secondary">Generate Maze</button>
+                <button id="btn-clear-path" class="btn-outline">Clear Path</button>
+                <button id="btn-clear-walls" class="btn-outline">Clear Walls</button>
+                <button id="btn-reset" class="btn-outline">Reset Grid</button>
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <section class="stats-panel" aria-label="Statistics">
+            <div class="stat-item">Algorithm: <span id="stat-algo">-</span></div>
+            <div class="stat-item">Nodes Visited: <span id="stat-visited">0</span></div>
+            <div class="stat-item">Path Length: <span id="stat-length">0</span></div>
+            <div class="stat-item">Execution Time: <span id="stat-time">0 ms</span></div>
+        </section>
+
+        <!-- Legend -->
+        <section class="legend" aria-label="Legend">
+            <div class="legend-item"><span class="legend-node node-start"></span> Start</div>
+            <div class="legend-item"><span class="legend-node node-end"></span> End</div>
+            <div class="legend-item"><span class="legend-node node-wall"></span> Wall</div>
+            <div class="legend-item"><span class="legend-node node-frontier"></span> Frontier</div>
+            <div class="legend-item"><span class="legend-node node-visited-leg"></span> Visited</div>
+            <div class="legend-item"><span class="legend-node node-path-leg"></span> Shortest Path</div>
+        </section>
+
+        <!-- Grid -->
+        <section class="grid-wrapper">
+            <div id="grid" class="grid-board"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
